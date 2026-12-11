@@ -1,0 +1,39 @@
+<svg width="1440" height="587" viewBox="0 0 1440 587" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_646_8447)">
+<rect width="1440" height="587" fill="black"/>
+<rect width="1440" height="587" fill="#6C63FF" style="mix-blend-mode:hue"/>
+<rect width="1440" height="587" fill="url(#paint0_radial_646_8447)"/>
+<g filter="url(#filter0_di_646_8447)">
+<circle cx="720" cy="896" r="454" fill="url(#paint1_radial_646_8447)"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_di_646_8447" x="247" y="412" width="962" height="962" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="8" dy="-3"/>
+<feGaussianBlur stdDeviation="13.5"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.423529 0 0 0 0 0.388235 0 0 0 0 1 0 0 0 1 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_646_8447"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_646_8447" result="shape"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dx="-4" dy="6"/>
+<feGaussianBlur stdDeviation="6.25"/>
+<feComposite in2="hardAlpha" operator="arithmetic" k2="-1" k3="1"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.25 0"/>
+<feBlend mode="normal" in2="shape" result="effect2_innerShadow_646_8447"/>
+</filter>
+<radialGradient id="paint0_radial_646_8447" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(708 114.608) rotate(-0.826533) scale(878.61 1163.19)">
+<stop offset="0.415"/>
+<stop offset="1" stop-color="#6C63FF"/>
+</radialGradient>
+<radialGradient id="paint1_radial_646_8447" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(337.505 1152.51) rotate(-34.2117) scale(1071.91 3477.65)">
+<stop offset="0.264861"/>
+<stop offset="1" stop-color="#6C63FF"/>
+</radialGradient>
+<clipPath id="clip0_646_8447">
+<rect width="1440" height="587" fill="white"/>
+</clipPath>
+</defs>
+</svg>

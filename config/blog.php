@@ -1,0 +1,81 @@
+<?php
+
+return [
+    'posts' => [
+        [
+            'slug' => 'why-sales-outsourcing-can-boost-your-business-growth',
+            'title' => 'Why Sales Outsourcing Can Boost Your Business Growth',
+            'date' => '12 Nov 2024',
+            'image' => '/media/2024/11/anacoteneanu_A_small_team_of_outsourced_sales_professionals_gat_d2bb0ef5-8a01-4ba0-a7a9-15041ffd661d.png',
+            'sticky' => true,
+            'toc' => [
+                ['id' => 'introduction', 'label' => 'Introduction'],
+                ['id' => 'conclusion', 'label' => 'Conclusion'],
+            ],
+        ],
+        [
+            'slug' => 'the-future-of-sales-outsourcing-trends-to-watch',
+            'title' => 'The Future of Sales Outsourcing: Trends to Watch',
+            'date' => '16 Jan 2025',
+            'image' => '/media/2025/01/anacoteneanu_A_team_of_outsourced_sales_professionals_and_compa_0fe8e71f-1ea7-40d1-8334-ad874ea37155.png',
+            'sticky' => false,
+            'toc' => [
+                ['id' => 'introduction', 'label' => 'Introduction'],
+                ['id' => '1-ai-and-automation-integration', 'label' => '1. AI and Automation Integration:'],
+                ['id' => '2-personalization-at-scale', 'label' => '2. Personalization at Scale:'],
+                ['id' => '3-remote-and-global-sales-teams', 'label' => '3. Remote and Global Sales Teams:'],
+                ['id' => '4-sales-as-a-service-saas', 'label' => '4. Sales as a Service (SaaS):'],
+                ['id' => '5-customer-centric-selling', 'label' => '5. Customer-Centric Selling:'],
+                ['id' => 'conclusion', 'label' => 'Conclusion'],
+            ],
+        ],
+        [
+            'slug' => 'common-sales-outsourcing-mistakes-and-how-to-avoid-them',
+            'title' => 'Common Sales Outsourcing Mistakes and How to Avoid Them',
+            'date' => '25 Nov 2024',
+            'image' => '/media/2024/11/anacoteneanu_A_realistic_well-lit_conference_room_where_three_b_3661b849-b9f2-4f0c-bcdc-6420e50031e1-1.webp',
+            'sticky' => false,
+            'toc' => [
+                ['id' => 'introduction', 'label' => 'Introduction'],
+                ['id' => '1-lack-of-clear-communication', 'label' => '1. Lack of Clear Communication:'],
+                ['id' => '2-not-defining-kpis-early-on', 'label' => '2. Not Defining KPIs Early On:'],
+                ['id' => '3-underestimating-the-importance-of-training', 'label' => '3. Underestimating the Importance of Training:'],
+                ['id' => '4-choosing-the-cheapest-option', 'label' => '4. Choosing the Cheapest Option:'],
+                ['id' => '5-neglecting-relationship-building', 'label' => '5. Neglecting Relationship Building:'],
+                ['id' => 'conclusion', 'label' => 'Conclusion'],
+            ],
+        ],
+        [
+            'slug' => 'the-role-of-technology-in-sales-outsourcing',
+            'title' => 'The Role of Technology in Sales Outsourcing',
+            'date' => '25 Nov 2024',
+            'image' => '/media/2024/11/anacoteneanu_A_dynamic_photorealistic_sales_office_corner_featu_9c7b437c-5152-447f-aca9-2b5701a5abf9.webp',
+            'sticky' => false,
+            'toc' => [
+                ['id' => 'introduction', 'label' => 'Introduction'],
+                ['id' => '1-customer-relationship-management-crm-systems', 'label' => '1. Customer Relationship Management (CRM) Systems:'],
+                ['id' => '2-sales-automation', 'label' => '2. Sales Automation:'],
+                ['id' => '3-data-analytics', 'label' => '3. Data Analytics:'],
+                ['id' => '4-artificial-intelligence-ai', 'label' => '4. Artificial Intelligence (AI):'],
+                ['id' => '5-collaboration-tools', 'label' => '5. Collaboration Tools:'],
+                ['id' => 'conclusion', 'label' => 'Conclusion'],
+            ],
+        ],
+        [
+            'slug' => 'how-to-choose-the-right-sales-outsourcing-partner',
+            'title' => 'How to Choose the Right Sales Outsourcing Partner',
+            'date' => '25 Nov 2024',
+            'image' => '/media/2024/11/anacoteneanu_A_modestly_sized_office_boardroom_where_a_small_gr_64713b2b-74d5-41d8-b2e2-b2fd977ad5a3.webp',
+            'sticky' => false,
+            'toc' => [
+                ['id' => 'introduction', 'label' => 'Introduction'],
+                ['id' => '1-industry-experience', 'label' => '1. Industry Experience:'],
+                ['id' => '2-expertise-and-resources', 'label' => '2. Expertise and Resources:'],
+                ['id' => '3-performance-metrics', 'label' => '3. Performance Metrics:'],
+                ['id' => '4-cultural-fit', 'label' => '4. Cultural Fit:'],
+                ['id' => '5-scalability-and-flexibility', 'label' => '5. Scalability and Flexibility:'],
+                ['id' => 'conclusion', 'label' => 'Conclusion:'],
+            ],
+        ],
+    ],
+];
