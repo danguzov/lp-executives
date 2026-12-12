@@ -92,11 +92,11 @@
         <meta name="twitter:description" content="{{ $seoDescription }}">
     @endif
     <meta name="twitter:image" content="{{ $seoImage }}">
-    <link rel="icon" href="/favicon.ico" sizes="any">
-    <link rel="icon" href="/media/2024/12/cropped-lp-favicon-512-180x180-1-150x150.png" sizes="32x32">
-    <link rel="icon" href="/media/2024/12/cropped-lp-favicon-512-180x180-1.png" sizes="192x192">
-    <link rel="apple-touch-icon" href="/media/2024/12/cropped-lp-favicon-512-180x180-1.png">
-    <meta name="msapplication-TileImage" content="{{ url('/media/2024/12/cropped-lp-favicon-512-180x180-1.png') }}">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <meta name="msapplication-TileImage" content="{{ url('/apple-touch-icon.png') }}">
     <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>

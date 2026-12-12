@@ -29,6 +29,11 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->brandName('LP Executives')
+            ->brandLogo(asset('media/2024/11/lp-logo.svg'))
+            ->darkModeBrandLogo(asset('media/2024/11/lp-logo.svg'))
+            ->brandLogoHeight('3rem')
+            ->favicon(asset('favicon.ico'))
             ->maxContentWidth(Width::Full)
             ->colors([
                 'primary' => Color::Amber,
