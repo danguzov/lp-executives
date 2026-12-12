@@ -165,7 +165,16 @@ export function initTestimonials(root) {
 
     const bindDrag = (scroller, target) => {
         let startX = 0;
+        let startY = 0;
         let pointerId = null;
+        let suppressClick = false;
+
+        const releaseClick = () => {
+            window.setTimeout(() => {
+                dragged = false;
+                suppressClick = false;
+            }, 350);
+        };
 
         scroller.addEventListener('pointerdown', (event) => {
             if (event.button !== 0 || event.target.closest('[data-story-toggle]')) {
@@ -174,16 +183,9 @@ export function initTestimonials(root) {
 
             pointerId = event.pointerId;
             startX = event.clientX;
+            startY = event.clientY;
             dragged = false;
-            dragTarget = target;
             dragOffset = 0;
-            scroller.classList.add('is-dragging');
-
-            try {
-                scroller.setPointerCapture(event.pointerId);
-            } catch {
-                // Pointer capture is only available for a real pointer.
-            }
         });
 
         scroller.addEventListener('pointermove', (event) => {
@@ -191,13 +193,40 @@ export function initTestimonials(root) {
                 return;
             }
 
-            const delta = event.clientX - startX;
+            const deltaX = event.clientX - startX;
+            const deltaY = event.clientY - startY;
 
-            if (Math.abs(delta) > DRAG_THRESHOLD) {
+            if (!dragged) {
+                const vertical = Math.abs(deltaY) > DRAG_THRESHOLD && Math.abs(deltaY) >= Math.abs(deltaX);
+
+                if (vertical) {
+                    pointerId = null;
+                    dragTarget = null;
+                    dragOffset = 0;
+                    suppressClick = true;
+                    scroller.classList.remove('is-dragging');
+                    releaseClick();
+
+                    return;
+                }
+
+                if (Math.abs(deltaX) <= DRAG_THRESHOLD) {
+                    return;
+                }
+
                 dragged = true;
-                dragOffset = delta;
-                place();
+                dragTarget = target;
+                scroller.classList.add('is-dragging');
+
+                try {
+                    scroller.setPointerCapture(event.pointerId);
+                } catch {
+                    // Pointer capture is only available for a real pointer.
+                }
             }
+
+            dragOffset = deltaX;
+            place();
         });
 
         const finish = (event) => {
@@ -205,25 +234,40 @@ export function initTestimonials(root) {
                 return;
             }
 
-            const delta = event.clientX - startX;
+            const deltaX = event.clientX - startX;
+            const horizontal = dragged && event.type !== 'pointercancel';
+
             pointerId = null;
             scroller.classList.remove('is-dragging');
 
-            if (Math.abs(delta) >= SNAP_THRESHOLD) {
-                go(index + (delta < 0 ? 1 : -1));
-            } else {
-                dragTarget = null;
-                dragOffset = 0;
-                place();
+            if (horizontal && Math.abs(deltaX) >= SNAP_THRESHOLD) {
+                go(index + (deltaX < 0 ? 1 : -1));
+                suppressClick = true;
+                releaseClick();
+
+                return;
             }
 
-            window.setTimeout(() => {
-                dragged = false;
-            }, 0);
+            dragTarget = null;
+            dragOffset = 0;
+            place();
+
+            if (dragged || event.type === 'pointercancel') {
+                suppressClick = true;
+                releaseClick();
+            }
         };
 
         scroller.addEventListener('pointerup', finish);
         scroller.addEventListener('pointercancel', finish);
+        scroller.addEventListener('click', (event) => {
+            if (!suppressClick && !dragged) {
+                return;
+            }
+
+            event.preventDefault();
+            event.stopPropagation();
+        }, true);
     };
 
     bindDrag(cardScroller, 'cards');

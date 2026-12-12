@@ -1,3 +1,4 @@
+import { initApproach } from './animations/approach';
 import { initBlog, initPost } from './animations/blog';
 import { initFitText } from './animations/fit-text';
 import { initIndustries } from './animations/industries';
@@ -15,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initLanding();
     initFitText();
+
+    const approach = document.querySelector('[data-approach]');
+
+    if (approach) {
+        initApproach(approach);
+    }
     initProgress();
 
     const testimonials = document.querySelector('[data-testimonials]');

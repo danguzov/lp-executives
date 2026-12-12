@@ -15,6 +15,63 @@ export function initLanding() {
             const svgPaths = section.querySelectorAll('.animate-path path');
             const video = section.querySelector('.play-on-viewport-enter');
             let videoPlayed = false;
+            let playPending = false;
+
+            const playVideo = () => {
+                if (!video || videoPlayed || playPending) {
+                    return;
+                }
+
+                if (!video.paused) {
+                    videoPlayed = true;
+
+                    return;
+                }
+
+                video.muted = true;
+                video.playsInline = true;
+
+                const attempt = video.play();
+
+                if (!attempt || typeof attempt.then !== 'function') {
+                    videoPlayed = true;
+
+                    return;
+                }
+
+                playPending = true;
+                attempt.then(() => {
+                    videoPlayed = true;
+                    playPending = false;
+                }).catch(() => {
+                    playPending = false;
+                });
+            };
+
+            const playIfVisible = () => {
+                if (!video) {
+                    return;
+                }
+
+                const rect = video.getBoundingClientRect();
+                const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+
+                if (visible) {
+                    playVideo();
+                }
+            };
+
+            window.addEventListener('touchend', playIfVisible, { passive: true });
+
+            if (typeof IntersectionObserver !== 'undefined') {
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries.some((entry) => entry.isIntersecting)) {
+                        playVideo();
+                    }
+                }, { threshold: 0.35 });
+
+                observer.observe(section);
+            }
 
             svgPaths.forEach((path) => {
                 const length = path.getTotalLength();
@@ -36,10 +93,7 @@ export function initLanding() {
                         ease: 'power2.out',
                     });
 
-                    if (video && video.paused && !videoPlayed) {
-                        video.play();
-                        videoPlayed = true;
-                    }
+                    playVideo();
                 },
             });
 

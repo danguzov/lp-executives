@@ -3,14 +3,14 @@
     'steps' => [],
 ])
 
-<section class="steps steps-cropped-counter content-wrapper text-container overflow-hidden py-14">
+<section class="steps steps-cropped-counter content-wrapper text-container overflow-hidden py-14" data-approach>
     <div class="w-full">
         <h2 class="fit-to-width">{{ $title }}</h2>
     </div>
     <div class="px-2 py-3 lg:flex lg:flex-col lg:gap-5 lg:p-16 xl:px-24 xl:pt-16 xl:pb-24">
         @foreach ($steps as $step)
-            <div class="group relative isolate flex flex-col gap-12 overflow-hidden rounded-xl hover:text-mine-shaft-50 hover:transition-colors hover:duration-300 lg:grid lg:grid-cols-2 lg:gap-16 lg:p-12">
-                <svg class="absolute top-0 left-0 -z-10 h-full w-full opacity-0 group-hover:opacity-100 group-hover:transition-opacity group-hover:duration-300" viewBox="0 0 1440 799" preserveAspectRatio="none" aria-hidden="true">
+            <div class="approach-card group relative isolate flex flex-col gap-12 overflow-hidden rounded-xl hover:text-mine-shaft-50 hover:transition-colors hover:duration-300 lg:grid lg:grid-cols-2 lg:gap-16 lg:p-12" data-approach-card>
+                <svg class="approach-card__wash absolute top-0 left-0 -z-10 h-full w-full opacity-0 group-hover:opacity-100 group-hover:transition-opacity group-hover:duration-300" viewBox="0 0 1440 799" preserveAspectRatio="none" aria-hidden="true">
                     <rect width="1440" height="799" fill="black"/>
                     <rect width="1440" height="799" fill="#6C63FF" style="mix-blend-mode:hue"/>
                     <rect width="1440" height="799" fill="url(#approach-card-{{ $loop->iteration }})"/>

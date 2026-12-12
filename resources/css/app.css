@@ -337,6 +337,18 @@ body.site a {
     transform: translateY(100%);
 }
 
+.approach-card__wash {
+    transition: opacity 300ms ease;
+}
+
+.approach-card.is-active {
+    color: var(--color-mine-shaft-50);
+}
+
+.approach-card.is-active .approach-card__wash {
+    opacity: 1;
+}
+
 .stories {
     padding: 3rem 0.75rem;
 }
