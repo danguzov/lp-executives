@@ -6,6 +6,7 @@ import { initLanding } from './animations/landing';
 import { initMenu } from './animations/menu';
 import { initProgress } from './animations/progress';
 import { initTestimonials } from './animations/testimonials';
+import { initTurnstile } from './turnstile';
 
 document.addEventListener('DOMContentLoaded', () => {
     const header = document.querySelector('[data-site-header]');
@@ -47,4 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (post) {
         initPost(post);
     }
+
+    initTurnstile();
 });

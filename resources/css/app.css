@@ -1117,6 +1117,10 @@ body.site .industries__note a {
     overflow: hidden;
 }
 
+.contact-turnstile {
+    margin-top: 1.5rem;
+}
+
 @media (min-width: 1024px) {
     .get-in-touch .input-wrapper {
         display: grid;

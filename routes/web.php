@@ -2,6 +2,7 @@
 
 use App\Mail\ContactMessage;
 use App\Models\Testimonial;
+use App\Support\Turnstile;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
@@ -88,6 +89,10 @@ Route::post('/contact', function (Request $request) {
         'email.required' => 'Please fill out this field.',
         'email.email' => 'Please enter an email address.',
     ]);
+
+    if (! Turnstile::passes($request)) {
+        return back()->withInput()->with('contact_status', 'failed');
+    }
 
     try {
         Mail::to(config('mail.contact_to'))->send(new ContactMessage(

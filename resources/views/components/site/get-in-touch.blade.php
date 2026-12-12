@@ -48,6 +48,9 @@
                     <textarea name="message" rows="1" maxlength="2000" placeholder="Write here">{{ old('message') }}</textarea>
                 </label>
             </div>
+            @if (\App\Support\Turnstile::enabled())
+                <div class="contact-turnstile" data-turnstile-sitekey="{{ config('services.turnstile.site_key') }}"></div>
+            @endif
             <div class="info">
                 <p>* Mandatory field</p>
                 <input type="submit" value="Send" class="btn-primary">
