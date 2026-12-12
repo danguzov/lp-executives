@@ -6,14 +6,15 @@
 
 <section class="landing relative isolate flex overflow-hidden pb-24 lg:min-h-[1124px] lg:pb-0">
     <video
-        class="play-on-viewport-enter absolute -z-10 top-0 -mt-28 h-[523px] min-w-full object-cover lg:mt-0 lg:h-full"
+        class="play-on-viewport-enter absolute z-0 top-0 -mt-28 h-[523px] min-w-full object-cover lg:mt-0 lg:h-full"
         preload="auto"
         muted
         playsinline
+        webkit-playsinline
         src="{{ $video }}"
     ></video>
 
-    <div class="content-wrapper flex px-4 pt-[382px] lg:min-h-full lg:p-10 xl:p-[72px]">
+    <div class="content-wrapper relative z-10 flex px-4 pt-[382px] lg:min-h-full lg:p-10 xl:p-[72px]">
         <div class="relative -mt-32 grid grid-cols-[auto_auto] gap-3 lg:mt-0 lg:grid-cols-1">
             <div class="grid grid-cols-1 grid-rows-1 lg:hidden">
                 <svg class="landing-marker-top col-start-1 row-start-1 -ml-4" width="81" height="120" viewBox="0 0 81 120" fill="none" aria-hidden="true">
