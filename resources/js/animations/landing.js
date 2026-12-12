@@ -14,49 +14,12 @@ export function initLanding() {
 
     sections.forEach((section) => {
         const video = section.querySelector('.play-on-viewport-enter');
-        const phone = window.matchMedia('(hover: none), (pointer: coarse)').matches;
         let videoPlayed = false;
         let playPending = false;
-        let armed = phone;
-
-        const videoInView = () => {
-            if (!video) {
-                return false;
-            }
-
-            const rect = video.getBoundingClientRect();
-
-            return rect.bottom > 80 && rect.top < window.innerHeight - 80;
-        };
-
-        const showStill = () => {
-            if (!video) {
-                return;
-            }
-
-            const seek = () => {
-                const duration = video.duration;
-
-                if (!Number.isFinite(duration) || duration <= 0.2 || video.currentTime > 0.45) {
-                    return;
-                }
-
-                try {
-                    video.currentTime = Math.max(0, duration - 0.08);
-                } catch {
-                    // Seeking waits until the browser can read the file.
-                }
-            };
-
-            if (video.readyState >= 1) {
-                seek();
-            } else {
-                video.addEventListener('loadedmetadata', seek, { once: true });
-            }
-        };
+        let armed = false;
 
         const playVideo = () => {
-            if (!video || !armed || videoPlayed || playPending) {
+            if (!video || !video.currentSrc || !armed || videoPlayed || playPending) {
                 return;
             }
 
@@ -83,46 +46,8 @@ export function initLanding() {
                 playPending = false;
             }).catch(() => {
                 playPending = false;
-
-                if (videoInView()) {
-                    showStill();
-                }
             });
         };
-
-        const playIfVisible = () => {
-            if (!videoInView()) {
-                return;
-            }
-
-            armed = true;
-            playVideo();
-        };
-
-        if (video && phone) {
-            video.autoplay = true;
-            video.muted = true;
-            video.playsInline = true;
-            video.setAttribute('autoplay', '');
-            video.setAttribute('playsinline', '');
-            video.setAttribute('webkit-playsinline', '');
-
-            window.addEventListener('touchstart', playIfVisible, { passive: true, capture: true });
-            window.addEventListener('touchmove', playIfVisible, { passive: true, capture: true });
-            window.addEventListener('touchend', playIfVisible, { passive: true, capture: true });
-
-            if (typeof IntersectionObserver !== 'undefined') {
-                const observer = new IntersectionObserver((entries) => {
-                    if (entries.some((entry) => entry.isIntersecting)) {
-                        playIfVisible();
-                    }
-                }, { threshold: 0.2 });
-
-                observer.observe(video);
-            }
-
-            playIfVisible();
-        }
 
         players.push({
             section,

@@ -337,6 +337,20 @@ body.site a {
     transform: translateY(100%);
 }
 
+.landing-chain-still {
+    display: none;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .landing-chain-still {
+        display: block;
+    }
+
+    section.landing .play-on-viewport-enter {
+        display: none;
+    }
+}
+
 .approach-card__wash {
     transition: opacity 300ms ease;
 }
